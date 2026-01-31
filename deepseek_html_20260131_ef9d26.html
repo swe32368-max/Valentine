@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffeff6, #ffcce0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            color: #a03d5e;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 25px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(160, 61, 94, 0.2);
+            border: 8px solid #ff7bac;
+        }
+
+        h1 {
+            color: #d43f7b;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffcce0;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #e74b87;
+        }
+
+        .message {
+            background-color: #fff0f6;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 3px dashed #ff7bac;
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .buttons-container {
+            position: relative;
+            height: 220px;
+            margin-bottom: 20px;
+        }
+
+        .valentine-button {
+            position: absolute;
+            padding: 18px 30px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 rgba(160, 61, 94, 0.3);
+            z-index: 20;
+            min-width: 160px;
+            text-align: center;
+        }
+
+        .valentine-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(160, 61, 94, 0.3);
+        }
+
+        #yesButton {
+            background: linear-gradient(to bottom, #ff7bac, #e74b87);
+            color: white;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #noButton {
+            background: linear-gradient(to bottom, #a8e6cf, #7ed3b2);
+            color: #1a6b4e;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hearts-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            font-size: 1.1rem;
+            color: #d43f7b;
+            font-weight: bold;
+        }
+
+        .instructions {
+            font-size: 0.95rem;
+            color: #a03d5e;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+        }
+
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 70px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.7);
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .balloon1 {
+            background: radial-gradient(circle at 30% 30%, #ff7bac, #e74b87);
+            top: 10%;
+            left: 10%;
+            animation: floatBalloon 8s ease-in-out infinite;
+        }
+
+        .balloon2 {
+            background: radial-gradient(circle at 30% 30%, #a8e6cf, #7ed3b2);
+            top: 15%;
+            right: 10%;
+            animation: floatBalloon 9s ease-in-out infinite 1s;
+        }
+
+        .balloon3 {
+            background: radial-gradient(circle at 30% 30%, #ffd3b6, #ffaaa5);
+            bottom: 20%;
+            left: 5%;
+            animation: floatBalloon 10s ease-in-out infinite 0.5s;
+        }
+
+        .balloon4 {
+            background: radial-gradient(circle at 30% 30%, #ffaaa5, #ff8b94);
+            bottom: 15%;
+            right: 8%;
+            animation: floatBalloon 7s ease-in-out infinite 1.5s;
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            color: #ff7bac;
+            font-size: 24px;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        .heart1 {
+            top: 40%;
+            left: 15%;
+            animation: floatHeart 6s ease-in-out infinite;
+        }
+
+        .heart2 {
+            top: 60%;
+            right: 20%;
+            animation: floatHeart 7s ease-in-out infinite 1s;
+        }
+
+        .heart3 {
+            top: 20%;
+            left: 25%;
+            animation: floatHeart 5s ease-in-out infinite 0.5s;
+        }
+
+        .heart4 {
+            top: 75%;
+            left: 20%;
+            animation: floatHeart 8s ease-in-out infinite 1.2s;
+        }
+
+        /* Animations */
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+                border-width: 6px;
+            }
+            
+            h1 {
+                font-size: 1.9rem;
+            }
+            
+            .valentine-button {
+                padding: 16px 24px;
+                font-size: 1.3rem;
+                min-width: 140px;
+            }
+            
+            .buttons-container {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .valentine-button {
+                padding: 14px 20px;
+                font-size: 1.2rem;
+                min-width: 130px;
+            }
+            
+            .buttons-container {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloons -->
+    <div class="balloon balloon1"></div>
+    <div class="balloon balloon2"></div>
+    <div class="balloon balloon3"></div>
+    <div class="balloon balloon4"></div>
+    
+    <!-- Hearts -->
+    <div class="heart heart1"><i class="fas fa-heart"></i></div>
+    <div class="heart heart2"><i class="fas fa-heart"></i></div>
+    <div class="heart heart3"><i class="fas fa-heart"></i></div>
+    <div class="heart heart4"><i class="fas fa-heart"></i></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Valentine's Day Challenge</h1>
+        <div class="subtitle">Can you catch the buttons?</div>
+        
+        <div class="message">
+            <p>Try to click on the buttons below, but be careful - they don't like to be caught! The "No" button is especially tricky!</p>
+        </div>
+        
+        <div class="buttons-container">
+            <button id="yesButton" class="valentine-button">
+                <i class="fas fa-heart"></i> Yes!
+            </button>
+            <button id="noButton" class="valentine-button">
+                <i class="fas fa-times"></i> No
+            </button>
+        </div>
+        
+        <div class="hearts-counter">
+            <i class="fas fa-heart" style="color:#ff7bac;"></i>
+            <span id="attemptsCount">0</span> attempts made
+        </div>
+        
+        <div class="instructions">
+            <p><i class="fas fa-info-circle"></i> Tap the buttons to try to catch them. They'll move away when you get close!</p>
+        </div>
+    </div>
+
+    <script>
+        // Elements
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const attemptsCount = document.getElementById('attemptsCount');
+        
+        // Game variables
+        let attempts = 0;
+        const container = document.querySelector('.buttons-container');
+        const containerRect = container.getBoundingClientRect();
+        
+        // Button movement function
+        function moveButton(button, isNoButton = false) {
+            // Get container dimensions
+            const containerWidth = container.offsetWidth;
+            const containerHeight = container.offsetHeight;
+            
+            // Get button dimensions
+            const buttonWidth = button.offsetWidth;
+            const buttonHeight = button.offsetHeight;
+            
+            // Calculate max positions
+            const maxX = containerWidth - buttonWidth;
+            const maxY = containerHeight - buttonHeight;
+            
+            // Generate random positions
+            let randomX, randomY;
+            
+            if (isNoButton) {
+                // For the No button, make it move farther
+                randomX = Math.random() * maxX;
+                randomY = Math.random() * maxY;
+                
+                // Occasionally make it move to the opposite side
+                if (Math.random() > 0.7) {
+                    randomX = Math.random() > 0.5 ? 0 : maxX;
+                }
+            } else {
+                // For the Yes button, make it move less
+                randomX = Math.min(maxX, Math.max(0, (Math.random() - 0.5) * 100 + (button.offsetLeft || maxX/2)));
+                randomY = Math.min(maxY, Math.max(0, (Math.random() - 0.5) * 100 + (button.offsetTop || maxY/3)));
+            }
+            
+            // Apply new position
+            button.style.left = `${randomX}px`;
+            button.style.top = `${randomY}px`;
+            
+            // Increment attempts
+            attempts++;
+            attemptsCount.textContent = attempts;
+            
+            // Add animation effect
+            button.style.animation = 'none';
+            setTimeout(() => {
+                button.style.animation = '';
+            }, 10);
+        }
+        
+        // Set initial positions
+        window.addEventListener('load', () => {
+            // Position Yes button
+            const containerWidth = container.offsetWidth;
+            const containerHeight = container.offsetHeight;
+            const buttonWidth = yesButton.offsetWidth;
+            const buttonHeight = yesButton.offsetHeight;
+            
+            const yesX = (containerWidth - buttonWidth) / 2;
+            const yesY = containerHeight * 0.2;
+            
+            yesButton.style.left = `${yesX}px`;
+            yesButton.style.top = `${yesY}px`;
+            
+            // Position No button
+            const noX = (containerWidth - buttonWidth) / 2;
+            const noY = containerHeight * 0.6;
+            
+            noButton.style.left = `${noX}px`;
+            noButton.style.top = `${noY}px`;
+        });
+        
+        // Add event listeners to buttons
+        yesButton.addEventListener('mouseover', () => moveButton(yesButton, false));
+        yesButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton(yesButton, false);
+        }, {passive: false});
+        
+        noButton.addEventListener('mouseover', () => moveButton(noButton, true));
+        noButton.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton(noButton, true);
+        }, {passive: false});
+        
+        // Also move No button when clicking/tapping near it
+        noButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton(noButton, true);
+        });
+        
+        // Add a slight movement to buttons periodically to make them more lively
+        setInterval(() => {
+            // Only move occasionally
+            if (Math.random() > 0.7) {
+                moveButton(noButton, true);
+            }
+            if (Math.random() > 0.8) {
+                moveButton(yesButton, false);
+            }
+        }, 3000);
+        
+        // Add animation to container
+        container.style.animation = 'pulse 3s infinite';
+    </script>
+</body>
+</html>
